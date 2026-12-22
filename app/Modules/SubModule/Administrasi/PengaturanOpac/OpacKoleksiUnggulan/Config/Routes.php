@@ -10,6 +10,6 @@ $routes->group('master-opac-koleksi-unggulan', ['namespace' => 'OpacKoleksiUnggu
 });
 
 $routes->group('api/master-opac-koleksi-unggulan', ['namespace' => 'OpacKoleksiUnggulan\Controllers\Api'], function ($subroutes) {
-	$subroutes->get('datatable', 'OpacKoleksiUnggulan::datatable');
+	$subroutes->add('datatable', 'OpacKoleksiUnggulan::datatable');
 	$subroutes->get('catalog', 'OpacKoleksiUnggulan::catalog');
 });

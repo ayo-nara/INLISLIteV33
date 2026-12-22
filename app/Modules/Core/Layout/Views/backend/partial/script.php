@@ -19,6 +19,7 @@
 <script src="<?= base_url('assets/vendors'); ?>/datatables/js/jquery.dataTables.min.js"></script> 
 
 <script src="<?= base_url('assets/vendors'); ?>/datatables/js/dataTables.bootstrap4.min.js"></script>
+<script src="<?= base_url('assets/js'); ?>/datatables-waf-safe.js"></script>
 <script src="<?= base_url('assets/vendors'); ?>/datatables/js/dataTables.responsive.min.js"></script>
 <script src="<?= base_url('assets/vendors'); ?>/datatables/js/responsive.bootstrap.min.js"></script>
 

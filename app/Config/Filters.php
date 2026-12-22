@@ -29,6 +29,7 @@ class Filters extends BaseConfig
         'permissions' => \App\Filters\Permissions::class,
         'kiosk' => \App\Filters\KioskLocation::class,
         'session' => \Myth\Auth\Filters\LoginFilter::class,
+        'dtpayload' => \App\Filters\DataTablePayloadFilter::class,
     ];
 
     /**
@@ -40,6 +41,7 @@ class Filters extends BaseConfig
      */
     public array $globals = [
         'before' => [
+            'dtpayload',
             // 'honeypot',
             // 'csrf',
             // 'invalidchars',

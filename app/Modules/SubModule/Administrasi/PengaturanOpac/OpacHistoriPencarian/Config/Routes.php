@@ -7,5 +7,5 @@ $routes->group('master-opac-histori-pencarian', ['namespace' => 'OpacHistoriPenc
 });
 
 $routes->group('api/master-opac-histori-pencarian', ['namespace' => 'OpacHistoriPencarian\Controllers\Api'], function ($subroutes) {
-	$subroutes->get('datatable', 'OpacHistoriPencarian::datatable');
+	$subroutes->add('datatable', 'OpacHistoriPencarian::datatable');
 });

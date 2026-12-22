@@ -77,7 +77,7 @@ $routes->group('keranjang-eksemplar', ['namespace' => 'Eksemplar\Controllers'], 
 $routes->group('kardeks-terbitan-berkala', ['namespace' => 'Eksemplar\Controllers'], function ($subroutes) {
     $subroutes->get('',              'EksemplarKardeksController::index');
     $subroutes->get('index',         'EksemplarKardeksController::index');
-    $subroutes->get('datatable',     'EksemplarKardeksController::datatable');
+    $subroutes->add('datatable',     'EksemplarKardeksController::datatable');
     $subroutes->get('edisi/(:num)',  'EksemplarKardeksController::edisi/$1');
 });
 

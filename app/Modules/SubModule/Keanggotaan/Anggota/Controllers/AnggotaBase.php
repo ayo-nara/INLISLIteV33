@@ -45,10 +45,10 @@ trait AnggotaBase
         $this->modulePath = ROOTPATH . 'public/uploads/anggota/';
 
         if (!file_exists($this->uploadPath)) {
-            mkdir($this->uploadPath);
+            mkdir($this->uploadPath, 0755, true);
         }
         if (!file_exists($this->modulePath)) {
-            mkdir($this->modulePath);
+            mkdir($this->modulePath, 0755, true);
         }
 
         $this->auth = \Myth\Auth\Config\Services::authentication();

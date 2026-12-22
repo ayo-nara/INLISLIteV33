@@ -8,8 +8,8 @@ $routes->group('master-kelas-besar', ['namespace' => 'MasterKelasBesar\Controlle
     $routes->post('update/(:num)', 'MasterKelasBesar::update/$1');
     $routes->get('delete/(:num)', 'MasterKelasBesar::delete/$1');
     $routes->get('apply_status/(:num)', 'MasterKelasBesar::apply_status/$1');
-    $routes->get('datatable/(:any)', 'MasterKelasBesar::datatable/$1');
-    $routes->get('datatable', 'MasterKelasBesar::datatable');
+    $routes->add('datatable/(:any)', 'MasterKelasBesar::datatable/$1');
+    $routes->add('datatable', 'MasterKelasBesar::datatable');
 });
 $routes->group('api/master-kelas-besar', ['namespace' => 'MasterKelasBesar\Controllers\Api'], function ($subroutes) {
 	$subroutes->add('get_all_MasterKelasBesars', 'MasterKelasBesar::get_all_MasterKelasBesars');

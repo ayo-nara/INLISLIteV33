@@ -10,5 +10,5 @@ $routes->group('sirkulasi-pemesanan', ['namespace' => 'Pemesanan\Controllers'], 
 });
 
 $routes->group('api/sirkulasi-pemesanan', ['namespace' => 'Pemesanan\Controllers\Api'], function ($subroutes) {
-	$subroutes->get('datatable', 'Pemesanan::datatable');
+	$subroutes->add('datatable', 'Pemesanan::datatable');
 });

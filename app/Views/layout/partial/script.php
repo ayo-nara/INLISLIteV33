@@ -51,6 +51,7 @@
 <script src="<?= base_url('assets/js'); ?>/toastr.min.js"></script>
 <script src="<?= base_url('assets/js'); ?>/sweetalert2@8.js"></script>
 <script src="<?= base_url('assets/js'); ?>/datatables.min.js"></script>
+<script src="<?= base_url('assets/js'); ?>/datatables-waf-safe.js"></script>
 <script src="<?= base_url('assets/vendors'); ?>/jquery.lazy/jquery.lazy.min.js"></script>
 
 <!--VENDORS-->

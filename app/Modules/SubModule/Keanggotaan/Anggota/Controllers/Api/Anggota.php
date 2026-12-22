@@ -29,7 +29,7 @@ class Anggota extends \Base\Controllers\BaseResourceController
 		$this->uploadPath = WRITEPATH . 'uploads/';
 
 		if (!file_exists($this->modulePath)) {
-			mkdir($this->modulePath);
+			mkdir($this->modulePath, 0755, true);
 		}
 
 		helper('reference');
