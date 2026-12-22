@@ -108,24 +108,35 @@
         var urlQuery = qIndex !== -1 ? url.slice(qIndex + 1) : '';
         var bodyQuery = typeof options.data === 'string' ? options.data : '';
 
-        var combinedQuery = '';
-        if (method === 'GET' && isDataTableQuery(urlQuery)) {
-            combinedQuery = urlQuery;
-            options.url = url.slice(0, qIndex);
-        } else if (method === 'POST' && isDataTableQuery(bodyQuery)) {
-            combinedQuery = urlQuery ? (urlQuery + '&' + bodyQuery) : bodyQuery;
+        var payloadObj = null;
+        if (options.data && typeof options.data === 'object' && typeof options.data.draw !== 'undefined' && options.data.columns) {
+            payloadObj = urlQuery ? parseQueryToObject(urlQuery) : {};
+            for (var key in options.data) {
+                if (Object.prototype.hasOwnProperty.call(options.data, key)) {
+                    payloadObj[key] = options.data[key];
+                }
+            }
             if (qIndex !== -1) {
                 options.url = url.slice(0, qIndex);
             }
+        } else if (isDataTableQuery(bodyQuery)) {
+            var combined = urlQuery ? (urlQuery + '&' + bodyQuery) : bodyQuery;
+            payloadObj = parseQueryToObject(combined);
+            if (qIndex !== -1) {
+                options.url = url.slice(0, qIndex);
+            }
+        } else if (method === 'GET' && isDataTableQuery(urlQuery)) {
+            payloadObj = parseQueryToObject(urlQuery);
+            options.url = url.slice(0, qIndex);
         } else {
             return;
         }
 
-        var payloadObj = parseQueryToObject(combinedQuery);
         var encoded = utf8ToBase64(JSON.stringify(payloadObj));
 
         options.type = 'POST';
         options.method = 'POST';
+        options.hasContent = true;
         options.contentType = 'application/x-www-form-urlencoded; charset=UTF-8';
         options.processData = false;
         options.data = 'dt_payload=' + encodeURIComponent(encoded);
