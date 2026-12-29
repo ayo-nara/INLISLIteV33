@@ -127,6 +127,10 @@ class Anggota extends \Base\Controllers\BaseResourceController
 			->edit('FullName', function ($row) {
 				$default = base_url('uploads/default/nophoto.jpg');
 				$image = (!empty($row->PhotoUrl)) ? base_url('uploads/anggota/' . $row->PhotoUrl) : $default;
+				$encId = encData((string) $row->ID);
+				$nameHtml = ($row->IsKeranjang == 1)
+					? esc($row->FullName)
+					: '<a href="javascript:void(0);" class="btn-edit-anggota text-primary text-decoration-none" data-id="' . $encId . '" title="Buka data ' . esc($row->FullName, 'attr') . '">' . esc($row->FullName) . '</a>';
 
 				$html =
 					'<div class="widget-content p-0">
@@ -136,7 +140,7 @@ class Anggota extends \Base\Controllers\BaseResourceController
 								</div>
 						
 								<div class="widget-content-left">
-									<div class="widget-heading">' . $row->FullName . '</div>
+									<div class="widget-heading">' . $nameHtml . '</div>
 									<div class="widget-subheading"><i class="fa fa-envelope"></i> ' . $row->Email . '</div>
 									<div class="widget-subheading"><i class="fa fa-user"></i> ' . $row->JenisAnggota . '</div>
 									<button type="button" 

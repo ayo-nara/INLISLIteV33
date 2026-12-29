@@ -225,15 +225,18 @@ class Eksemplar extends \Base\Controllers\BaseResourceController
             $html = '<input type="checkbox" class="check" name="ID[]" value="' . $row->ID . '">';
             return $html;
         })
-        ->edit('NomorBarcode', function ($row) {
-            $html = '<b>' . $row->NomorBarcode . '</b>';
-            return $html;
+        ->edit('NomorBarcode', function ($row) use ($catalog_id) {
+            $baseUrl = base_url('eksemplar/edit/' . $row->ID);
+            $finalUrl = !empty($catalog_id) ? $baseUrl . '?catalog_id=' . $catalog_id : $baseUrl;
+            return '<a href="' . $finalUrl . '" class="fw-bold text-primary text-decoration-none" title="Ubah eksemplar">' . esc($row->NomorBarcode) . '</a>';
         })
-        ->edit('Catalog_id', function ($row) {
+        ->edit('Catalog_id', function ($row) use ($catalog_id) {
             helper('reference');
             $catalog = get_ref_single('catalogs', 'ID=' . $row->Catalog_id, 'data');
             $title = !empty($row->Title) ? $row->Title : ($catalog->Title ?? "");
-            $html = $title . '<br>';
+            $baseUrl = base_url('eksemplar/edit/' . $row->ID);
+            $finalUrl = !empty($catalog_id) ? $baseUrl . '?catalog_id=' . $catalog_id : $baseUrl;
+            $html = '<a href="' . $finalUrl . '" class="text-primary text-decoration-none fw-semibold" title="Ubah eksemplar">' . esc($title) . '</a><br>';
             $html .= '<b class="text-primary">' . ($catalog->Publikasi ?? "") . '</b><br>';
             return $html;
         })

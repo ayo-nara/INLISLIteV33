@@ -38,7 +38,7 @@
                         <?php foreach ($surveys as $index => $row): ?>
                             <tr>
                                 <td class="text-center"><?= $index + 1 ?></td>
-                                <td><?= esc($row['NamaSurvey']) ?></td>
+                                <td><a href="<?= site_url('surveipemustaka/edit/' . $row['ID']) ?>" class="fw-semibold text-primary text-decoration-none" title="Ubah survey"><?= esc($row['NamaSurvey']) ?></a></td>
                                 <td class="text-center"><?= date('d-m-Y', strtotime($row['TanggalMulai'])) ?></td>
                                 <td class="text-center"><?= date('d-m-Y', strtotime($row['TanggalSelesai'])) ?></td>
                                 <td class="text-center">

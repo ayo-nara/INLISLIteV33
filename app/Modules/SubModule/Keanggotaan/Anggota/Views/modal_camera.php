@@ -1,71 +1,65 @@
-<?=$this->section('style');?>
 <style>
-#video {
-  border: 1px solid black;
-  box-shadow: 2px 2px 3px black;
-  width:320px;
-  height:240px;
+#modal_camera .camera-video,
+#modal_camera #video,
+#modal_camera #photo {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, .12);
+  width: 100%;
+  max-width: 320px;
+  height: 240px;
+  object-fit: cover;
+  background: #0f172a;
 }
 
-#photo {
-  border: 1px solid black;
-  box-shadow: 2px 2px 3px black;
-  width:320px;
-  height:240px;
+#modal_camera #canvas {
+  display: none;
 }
 
-#canvas {
-  display:none;
+#modal_camera .camera,
+#modal_camera .output {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  text-align: center;
 }
 
-.camera {
-  width: 340px;
-  display:inline-block;
-}
-
-.output {
-  width: 340px;
-  display:inline-block;
-}
-
-#startbutton {
-  display:block;
-  position:relative;
-  margin-left:auto;
-  margin-right:auto;
-  bottom:32px;
-  background-color: rgba(0, 150, 0, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0px 0px 1px 2px rgba(0, 0, 0, 0.2);
+#modal_camera #startbutton {
+  display: inline-block;
+  position: relative;
+  margin: -42px auto 0;
+  padding: 6px 16px;
+  border-radius: 6px;
+  background-color: rgba(16, 185, 129, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
   font-size: 14px;
-  font-family: "Lucida Grande", "Arial", sans-serif;
-  color: rgba(255, 255, 255, 1.0);
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
 }
 
-.contentarea {
-  font-size: 16px;
-  font-family: "Lucida Grande", "Arial", sans-serif;
-  width: 760px;
+#modal_camera .contentarea {
+  font-size: 15px;
+  width: 100%;
 }
 
 .camera-success-alert .swal2-icon:not(.swal2-success) {
 	display: none !important;
 }
 </style>
-<?=$this->endSection('style');?>
 
 <div class="modal fade" id="modal_camera" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="modalCameraTitle" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="modalCameraTitle">
-                    <i class="header-icon lnr-plus-circle icon-gradient bg-plum-plate" aria-hidden="true"> </i> Ambil Gambar
+                    <i class="fa-solid fa-camera me-2 text-primary" aria-hidden="true"></i>Ambil Gambar
                 </h5>
-                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
             <form id="form_capture" method="post" data-action="" data-id="" enctype="multipart/form-data">
+                <?= csrf_field() ?>
                 <div class="modal-body">
                     <div id="form_capture_message"></div>
                     <div class="form-row">
@@ -188,42 +182,62 @@
 		// Event handler removed - modal initialization is now handled in list.php
 		// This prevents duplicate initialization and event conflicts
 
+		// Hilangkan fokus sebelum Bootstrap memberi aria-hidden="true" saat modal ditutup
+		$('#modal_camera').on('hide.bs.modal', function() {
+			if (document.activeElement && this.contains(document.activeElement)) {
+				document.activeElement.blur();
+			}
+		});
+
 		$('#form_capture').submit(function(e) {
-			e.preventDefault()
-			var data_post = $(this).serializeArray();
-			data_post.push({name: '<?= csrf_token() ?>', value: $('input[name="<?= csrf_token() ?>"]').val()});
-			var id = $('#capture_id').val();
+			e.preventDefault();
+			var formEl = $(this);
+			var csrfFieldName = '<?= csrf_token() ?>';
 
-			$('.loading').show()
+			$('.loading').show();
 
-			$.ajax({
-					url: "<?= base_url('api/anggota/capture_file') ?>",
-					type: 'POST',
-					dataType: 'json',
-					data: data_post,
-				})
-				.done(function(res) {
-					if (res.status === 201) {
-						$('#modal_camera').modal('hide');
-						Swal.fire({
-							title: 'Berhasil',
-							text: 'Foto berhasil disimpan',
-							icon: 'success',
-							customClass: 'camera-success-alert',
-							showConfirmButton: false,
-							timer: 3000
-						}).then(function() {
-							if (typeof t !== 'undefined') t.ajax.reload(null, false);
+			$.getJSON('<?= base_url('anggota/csrf_token') ?>')
+				.done(function(csrfRes) {
+					var freshToken = (csrfRes && csrfRes.csrfHash)
+						? csrfRes.csrfHash
+						: formEl.find('input[name="' + csrfFieldName + '"]').val();
+					formEl.find('input[name="' + csrfFieldName + '"]').val(freshToken);
+
+					var data_post = formEl.serializeArray();
+
+					$.ajax({
+							url: "<?= base_url('api/anggota/capture_file') ?>",
+							type: 'POST',
+							dataType: 'json',
+							data: data_post,
+						})
+						.done(function(res) {
+							if (res.status === 201) {
+								$('#modal_camera').modal('hide');
+								Swal.fire({
+									title: 'Berhasil',
+									text: 'Foto berhasil disimpan',
+									icon: 'success',
+									customClass: 'camera-success-alert',
+									showConfirmButton: false,
+									timer: 3000
+								}).then(function() {
+									if (typeof t !== 'undefined') t.ajax.reload(null, false);
+								});
+							} else {
+								$('#form_capture_message').html(res.messages.error);
+							}
+						})
+						.fail(function() {
+							$('#form_capture_message').html('Foto gagal disimpan. Silakan coba lagi.');
+						})
+						.always(function() {
+							$('.loading').hide();
 						});
-					} else {
-						$('#form_capture_message').html(res.messages.error)
-					}
 				})
-				.fail(function(res) {
-					$('#form_capture_message').html('Foto gagal disimpan. Silakan coba lagi.');
-				})
-				.always(function() {
-					$('.loading').hide()
+				.fail(function() {
+					$('.loading').hide();
+					$('#form_capture_message').html('Token keamanan gagal diperbarui. Muat ulang halaman, lalu coba lagi.');
 				});
 
 			return false;

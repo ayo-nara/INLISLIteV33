@@ -1,0 +1,64 @@
+{
+    "judul": "Struktur Organisasi",
+    "subjudul": "Susunan kepengurusan dan pembagian bidang layanan perpustakaan",
+    "periode": "Periode 2027",
+    "gambar_bagan": "uploads/struktur/struktur.png",
+    "pimpinan": {
+        "jabatan": "Kepala Dinas Kearsipan dan Perpustakaan",
+        "nama": "Siti Chaerijah Aurijah, S.Pd., M.M.",
+        "golongan" : "Pembina Utama Muda (IV/c)",
+        "nip": "196804081991032008",
+        "foto": "uploads/struktur/kadis.png",
+        "deskripsi": "Bertanggung jawab atas perencanaan, pembinaan, koordinasi, dan pengawasan seluruh penyelenggaraan layanan perpustakaan."
+    },
+    "unit": [
+        {
+            "jabatan": "Sekertaris Dinas Kearsipan dan Perpustakaan",
+            "nama": "Jumali, S.Si, M.S.E",
+            "golongan" : "Pembina Tingkat 1 (IV/b)",
+            "nip": "198011132006041016",
+            "foto": "uploads/struktur/sekdis.png",
+            "tugas": [
+                "Koordinasi layanan keanggotaan, sirkulasi, dan referensi",
+                "Pengembangan program literasi dan perpustakaan keliling"
+            ],
+            "children": [
+                {
+                    "jabatan": "Kepala Bidang Perpustakaan",
+                    "nama": "Joko Soetrisno, S.Pd., M.Pd.",
+                    "golongan": "Pembina (IV/a)",
+                    "nip": "197110102006041025",
+                    "foto": "",
+                    "tugas": [
+                        "Pendaftaran anggota dan verifikasi data",
+                        "Layanan peminjaman, pengembalian, dan perpanjangan"
+                    ],
+                    "children": [
+                        {
+                            "jabatan": "Koordinator Deposit, Akuisisi & Pengolahan Bahan Perpustakaan",
+                            "nama": "Muhamad Mawardi, SH, M.Pd",
+                            "golongan": "Pembina (IV/a)",
+                            "nip": "196812172003111005",
+                            "foto": "",
+                            "tugas": [
+                                "Pendaftaran anggota dan verifikasi data",
+                                "Layanan peminjaman, pengembalian, dan perpanjangan"
+                            ]
+                        },
+                        {
+                            "jabatan": "Koordinator Layanan, Pelestarian & Kerjasama Perpustakaan",
+                            "nama": "Novalia Maulida, S.Hum",
+                            "golongan": "Pembina Muda Tingkat 1 (III/b)",
+                            "nip": "198811092015032003",
+                            "foto": "",
+                            "tugas": [
+                                "Pendaftaran anggota dan verifikasi data",
+                                "Layanan peminjaman, pengembalian, dan perpanjangan"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

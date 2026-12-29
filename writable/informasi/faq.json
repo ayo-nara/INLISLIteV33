@@ -1,0 +1,181 @@
+{
+    "judul": "FAQ (Frequently Asked Questions)",
+    "subjudul": "Pertanyaan yang sering diajukan seputar layanan Perpustakaan Umum Kota Depok",
+    "items": [
+        {
+            "kategori": "Informasi Umum",
+            "pertanyaan": "Di mana lokasi Perpustakaan Umum Kota Depok?",
+            "jawaban": "Perpustakaan Umum Kota Depok berada di Jl. Margonda Raya No. 54, Kota Depok, Jawa Barat."
+        },
+        {
+            "kategori": "Informasi Umum",
+            "pertanyaan": "Siapa saja yang boleh berkunjung ke perpustakaan?",
+            "jawaban": "Perpustakaan terbuka untuk seluruh masyarakat, baik warga Kota Depok maupun masyarakat dari luar Kota Depok. Pengunjung dapat memanfaatkan fasilitas membaca dan layanan perpustakaan sesuai ketentuan yang berlaku."
+        },
+        {
+            "kategori": "Informasi Umum",
+            "pertanyaan": "Apakah berkunjung ke perpustakaan dikenakan biaya?",
+            "jawaban": "Tidak. Pengunjung dapat datang dan membaca koleksi buku di tempat secara gratis."
+        },
+        {
+            "kategori": "Informasi Umum",
+            "pertanyaan": "Apakah pengunjung yang belum menjadi anggota boleh masuk ke perpustakaan?",
+            "jawaban": "Boleh. Masyarakat yang belum menjadi anggota tetap dapat berkunjung, membaca buku di tempat, dan memanfaatkan fasilitas yang tersedia. Namun, untuk meminjam buku dan membawanya pulang, pengunjung harus terdaftar sebagai anggota perpustakaan."
+        },
+        {
+            "kategori": "Informasi Umum",
+            "pertanyaan": "Kapan jam operasional Perpustakaan Umum Kota Depok?",
+            "jawaban": "Layanan akhir pekan di Ruang Baca Lantai 2 adalah:\n• Senin - Jum’at : pukul 08.00 - 15.30 WIB.\n• Sabtu : pukul 08.00 - 15.00 WIB.\n• Minggu: pukul 07.00 - 14.00 WIB.\nUntuk jam layanan hari kerja dan perubahan jadwal pada hari libur nasional, silakan menghubungi petugas perpustakaan atau mengikuti pengumuman resmi."
+        },
+        {
+            "kategori": "Keanggotaan",
+            "pertanyaan": "Bagaimana cara mendaftar menjadi anggota Perpustakaan Umum Kota Depok?",
+            "jawaban": "Pendaftaran anggota dapat dilakukan secara online dan offline melalui formulir pendaftaran yang disediakan oleh Perpustakaan Umum Kota Depok. Calon anggota mengisi data diri, mengunggah dokumen persyaratan, kemudian menghubungi petugas untuk proses verifikasi dan aktivasi keanggotaan."
+        },
+        {
+            "kategori": "Keanggotaan",
+            "pertanyaan": "Apakah pendaftaran anggota perpustakaan dikenakan biaya?",
+            "jawaban": "Tidak. Pendaftaran anggota Perpustakaan Umum Kota Depok tidak dipungut biaya atau gratis."
+        },
+        {
+            "kategori": "Keanggotaan",
+            "pertanyaan": "Siapa saja yang dapat mendaftar menjadi anggota perpustakaan?",
+            "jawaban": "Masyarakat Depok yang berusia minimal 6 tahun dapat mendaftar, dengan persyaratan dokumen sesuai kategori pendaftar, seperti warga, pelajar, mahasiswa, dan pekerja di Kota Depok."
+        },
+        {
+            "kategori": "Keanggotaan",
+            "pertanyaan": "Apa saja persyaratan untuk menjadi anggota perpustakaan?",
+            "jawaban": "Persyaratan pendaftaran disesuaikan dengan kategori calon anggota:\n• Warga Kota Depok: KTP/KIA/KK Kota Depok dan pas foto berlatar belakang merah.\n• Pelajar: Kartu pelajar atau rapor yang memuat NISN dari sekolah di Kota Depok dan pas foto berlatar belakang merah.\n• Mahasiswa: KTP, surat keterangan aktif kuliah dari perguruan tinggi di Kota Depok, dan pas foto berlatar belakang merah.\n• Pekerja: KTP, surat keterangan aktif bekerja di Kota Depok, dan pas foto berlatar belakang merah."
+        },
+        {
+            "kategori": "Keanggotaan",
+            "pertanyaan": "Apakah masyarakat yang bukan warga Kota Depok dapat menjadi anggota?",
+            "jawaban": "Bisa. Mahasiswa dan pekerja yang beraktivitas di Kota Depok dapat mengajukan pendaftaran dengan melampirkan dokumen pendukung sesuai ketentuan atau syarat keanggotaan di atas."
+        },
+        {
+            "kategori": "Keanggotaan",
+            "pertanyaan": "Berapa lama masa berlaku kartu anggota perpustakaan?",
+            "jawaban": "Kartu anggota perpustakaan berlaku selama 5 tahun dan dapat diperpanjang sesuai ketentuan yang berlaku."
+        },
+        {
+            "kategori": "Keanggotaan",
+            "pertanyaan": "Apakah kartu anggota perpustakaan tersedia dalam bentuk digital?",
+            "jawaban": "Ya. Kartu anggota dapat diterbitkan dalam bentuk digital setelah proses pendaftaran dan verifikasi data oleh petugas selesai."
+        },
+        {
+            "kategori": "Peminjaman & Pengembalian",
+            "pertanyaan": "Apakah semua pengunjung dapat meminjam buku untuk dibawa pulang?",
+            "jawaban": "Tidak. Peminjaman buku untuk dibawa pulang hanya dapat dilakukan oleh pengunjung yang telah terdaftar sebagai anggota aktif Perpustakaan Umum Kota Depok."
+        },
+        {
+            "kategori": "Peminjaman & Pengembalian",
+            "pertanyaan": "Berapa jumlah buku yang dapat dipinjam oleh anggota?",
+            "jawaban": "Setiap anggota dapat meminjam maksimal 2 (dua) eksemplar buku dalam satu kali transaksi peminjaman."
+        },
+        {
+            "kategori": "Peminjaman & Pengembalian",
+            "pertanyaan": "Berapa lama jangka waktu peminjaman buku?",
+            "jawaban": "Jangka waktu peminjaman buku adalah 7 (tujuh) hari atau 1 minggu."
+        },
+        {
+            "kategori": "Peminjaman & Pengembalian",
+            "pertanyaan": "Apakah peminjaman buku dapat diperpanjang?",
+            "jawaban": "Bisa. Anggota dapat mengajukan perpanjangan masa peminjaman sebanyak 1 (satu) kali untuk jangka waktu 7 hari berikutnya, sesuai ketentuan dan status koleksi yang dipinjam."
+        },
+        {
+            "kategori": "Peminjaman & Pengembalian",
+            "pertanyaan": "Bagaimana cara melakukan perpanjangan peminjaman buku?",
+            "jawaban": "Anggota dapat menghubungi petugas layanan perpustakaan melalui WhatsApp pada jam layanan atau langsung datang ke Perpustakaan Umum Kota Depok, dengan menyampaikan identitas anggota dan informasi buku yang akan diperpanjang."
+        },
+        {
+            "kategori": "Peminjaman & Pengembalian",
+            "pertanyaan": "Apakah peminjaman buku dapat diwakilkan kepada orang lain?",
+            "jawaban": "Tidak. Peminjaman buku harus dilakukan oleh anggota yang bersangkutan dengan menggunakan identitas atau kartu anggota miliknya sendiri."
+        },
+        {
+            "kategori": "Peminjaman & Pengembalian",
+            "pertanyaan": "Apakah pengembalian buku boleh diwakilkan?",
+            "jawaban": "Boleh. Pengembalian buku dapat dilakukan oleh orang lain apabila anggota yang bersangkutan berhalangan hadir, dengan tetap memastikan buku dikembalikan dalam kondisi baik."
+        },
+        {
+            "kategori": "Peminjaman & Pengembalian",
+            "pertanyaan": "Bagaimana jika terlambat mengembalikan buku?",
+            "jawaban": "Anggota yang terlambat mengembalikan buku dapat dikenakan sanksi berupa penangguhan sementara hak peminjaman (suspend) sesuai ketentuan perpustakaan:\n• Terlambat 1 hari : penangguhan 7 hari\n• Terlambat 2 hari : penangguhan 14 hari\n• Terlambat 3 hari : penangguhan 21 hari\n• Terlambat lebih dari 3 hari : penangguhan 30 hari"
+        },
+        {
+            "kategori": "Peminjaman & Pengembalian",
+            "pertanyaan": "Bagaimana jika buku yang dipinjam hilang atau rusak?",
+            "jawaban": "Anggota wajib melaporkan kejadian tersebut kepada petugas perpustakaan. Apabila buku hilang, anggota wajib mengganti buku sesuai ketentuan penggantian koleksi yang berlaku."
+        },
+        {
+            "kategori": "Koleksi & Fasilitas",
+            "pertanyaan": "Apa saja jenis koleksi buku yang tersedia?",
+            "jawaban": "Perpustakaan Umum Kota Depok menyediakan berbagai jenis koleksi, antara lain:\n• Buku pengetahuan umum.\n• Buku pendidikan dan pelajaran.\n• Buku anak-anak dan cerita.\n• Buku referensi.\n• Ensiklopedia.\n• Koran dan majalah.\n• Koleksi bacaan lainnya."
+        },
+        {
+            "kategori": "Koleksi & Fasilitas",
+            "pertanyaan": "Apakah pengunjung boleh membaca buku langsung di tempat?",
+            "jawaban": "Tentu saja. Pengunjung dapat memilih buku yang tersedia di rak koleksi dan membacanya langsung di ruang baca sesuai dengan kategori koleksi."
+        },
+        {
+            "kategori": "Koleksi & Fasilitas",
+            "pertanyaan": "Apakah tersedia ruang baca khusus anak?",
+            "jawaban": "Ya. Perpustakaan menyediakan ruang layanan anak yang dapat dimanfaatkan untuk kegiatan membaca dan pengenalan literasi sejak usia dini."
+        },
+        {
+            "kategori": "Koleksi & Fasilitas",
+            "pertanyaan": "Apakah tersedia fasilitas bermain untuk anak-anak?",
+            "jawaban": "Ya. Tersedia fasilitas bermain atau playground yang mendukung kegiatan edukatif dan rekreatif bagi anak-anak."
+        },
+        {
+            "kategori": "Koleksi & Fasilitas",
+            "pertanyaan": "Apakah tersedia fasilitas komputer dan internet?",
+            "jawaban": "Perpustakaan menyediakan fasilitas komputer untuk mendukung kebutuhan informasi dan kegiatan literasi digital. Ketersediaan serta ketentuan penggunaannya dapat ditanyakan kepada petugas."
+        },
+        {
+            "kategori": "Koleksi & Fasilitas",
+            "pertanyaan": "Apakah tersedia ruang teater di perpustakaan?",
+            "jawaban": "Ya. Perpustakaan Umum Kota Depok memiliki Ruang Teater di Lantai 3 yang dapat dimanfaatkan untuk kegiatan edukasi, pemutaran film edukatif, dan kegiatan literasi lainnya melalui pengaturan kunjungan."
+        },
+        {
+            "kategori": "Koleksi & Fasilitas",
+            "pertanyaan": "Apakah tersedia layanan perpustakaan digital?",
+            "jawaban": "Ya. Masyarakat dapat memanfaatkan layanan e-Perpus untuk mengakses koleksi digital sesuai ketentuan layanan yang tersedia."
+        },
+        {
+            "kategori": "Tata Tertib",
+            "pertanyaan": "Apakah pengunjung wajib melakukan registrasi sebelum memasuki perpustakaan?",
+            "jawaban": "Ya. Seluruh pengunjung, baik anggota maupun non-anggota, wajib melakukan registrasi atau mengisi daftar kunjungan sesuai prosedur yang berlaku."
+        },
+        {
+            "kategori": "Tata Tertib",
+            "pertanyaan": "Apakah pengunjung diperbolehkan membawa makanan dan minuman ke ruang baca?",
+            "jawaban": "Pengunjung diharapkan tidak membawa atau mengonsumsi makanan dan minuman di area koleksi maupun ruang baca untuk menjaga kebersihan dan keamanan bahan pustaka."
+        },
+        {
+            "kategori": "Tata Tertib",
+            "pertanyaan": "Apakah pengunjung diperbolehkan berbicara atau menggunakan telepon seluler di ruang baca?",
+            "jawaban": "Pengunjung diperbolehkan menggunakan telepon seluler seperlunya, tetapi diharapkan mengatur nada dering dan volume suara agar tidak mengganggu kenyamanan pengunjung lainnya."
+        },
+        {
+            "kategori": "Tata Tertib",
+            "pertanyaan": "Apakah pengunjung diperbolehkan membawa tas ke ruang baca?",
+            "jawaban": "Pengunjung mengikuti ketentuan penitipan barang yang berlaku. Apabila tersedia fasilitas loker atau tempat penitipan tas, pengunjung dapat memanfaatkannya sesuai arahan petugas."
+        },
+        {
+            "kategori": "Tata Tertib",
+            "pertanyaan": "Apa yang harus dilakukan jika membutuhkan bantuan atau informasi selama berada di perpustakaan?",
+            "jawaban": "Pengunjung dapat menghubungi petugas layanan yang tersedia di area perpustakaan untuk mendapatkan bantuan terkait pencarian koleksi, informasi layanan, keanggotaan, maupun penggunaan fasilitas."
+        },
+        {
+            "kategori": "Kontak & Pengaduan",
+            "pertanyaan": "Bagaimana cara mendapatkan informasi terbaru mengenai kegiatan dan layanan perpustakaan?",
+            "jawaban": "Masyarakat dapat mengikuti media sosial resmi Perpustakaan Umum Kota Depok untuk mendapatkan informasi terbaru mengenai jadwal pelayanan, kegiatan literasi, pendaftaran anggota, dan berbagai program perpustakaan."
+        },
+        {
+            "kategori": "Kontak & Pengaduan",
+            "pertanyaan": "Bagaimana cara menyampaikan kritik, saran, atau pengaduan terkait pelayanan perpustakaan?",
+            "jawaban": "Masyarakat dapat menyampaikan kritik, saran, maupun pengaduan secara langsung kepada petugas layanan atau melalui kanal pengaduan resmi Dinas Kearsipan dan Perpustakaan Kota Depok. Setiap masukan akan menjadi bahan evaluasi untuk meningkatkan kualitas pelayanan perpustakaan."
+        }
+    ]
+}

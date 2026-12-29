@@ -352,6 +352,9 @@
 				if (selected) {
 					$(dom).val(selected);
 				}
+				if ($(dom).hasClass('select2-hidden-accessible')) {
+					$(dom).trigger('change.select2');
+				}
 			})
 			.catch(err => {
 				console.log(err)

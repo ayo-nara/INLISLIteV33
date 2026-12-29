@@ -5,6 +5,7 @@ namespace User\Controllers\Api;
 use CodeIgniter\API\ResponseTrait;
 use CodeIgniter\Files\File;
 use App\Libraries\DataTable;
+use Exception;
 use PhpParser\Node\Stmt\TryCatch;
 
 //use Hermawan\DataTables\DataTable;
@@ -53,7 +54,7 @@ class User extends \Base\Controllers\BaseResourceController
 
 	public function datatable()
 	{
-		$slug = $this->request->getGet('slug') ?? '';
+		$slug = $this->request->getGetPost('slug') ?? '';
 	
 
 		$db = db_connect('default');
@@ -83,7 +84,7 @@ class User extends \Base\Controllers\BaseResourceController
 										<i class="far fa-user-alt fa-2x text-secondary"></i>
 									</div>
 									<div class="widget-content-left">
-										<div class="widget-heading">' . $row->full_name . '</div>
+										<div class="widget-heading"><a href="' . base_url('user/detail/' . $row->id) . '" class="text-primary text-decoration-none" title="Buka profil user">' . esc($row->full_name) . '</a></div>
 										<div class="widget-subheading">
 											<b>' . $row->username . '</b><br>
 											<i class="fa fa-envelope opacity-4"></i> ' . $row->email . '
@@ -163,18 +164,6 @@ class User extends \Base\Controllers\BaseResourceController
 			return $this->failNotFound('No Data Found with id ' . $id);
 		}
 	}
-
-	function _alpha_dash_space($str_in = '')
-	{
-		if (!preg_match("/^([-a-z0-9_ ])+$/i", $str_in)) {
-			$this->form_validation->set_message('_alpha_dash_space', 'The %s field may only contain alpha-numeric characters, spaces, underscores, and dashes.');
-			return FALSE;
-		} else {
-			return TRUE;
-		}
-	}
-
-	
 
 public function create()
 {

@@ -10,8 +10,9 @@
         <form action="<?= base_url('login/reset-password') ?>" method="post" id="resetForm">
             <?= csrf_field() ?>
             <input type="hidden" name="token" value="<?= esc($token ?? '', 'attr') ?>">
+            <?php $resetLogoFile = !empty($logo) ? basename((string) $logo) : ''; ?>
             <img class="login-logo"
-                 src="<?= esc(!empty($logo) ? base_url('uploads/branch/' . $logo) : base_url('assets/img/default-perpus.png'), 'attr') ?>"
+                 src="<?= esc(($resetLogoFile !== '' && is_file(FCPATH . 'uploads/branch/' . $resetLogoFile)) ? base_url('uploads/branch/' . $resetLogoFile) : base_url('assets/img/default-perpus.png'), 'attr') ?>"
                  alt="Logo perpustakaan" width="108" height="88" decoding="async">
             <h1 class="login-title">Atur ulang kata sandi</h1>
             <p class="login-description">Buat kata sandi baru untuk akun Anda.</p>

@@ -210,7 +210,7 @@
 						aria-expanded="true" aria-controls="collapse_foto"
 						class="text-left m-0 p-0 btn btn-link">
 						<h5 class="m-0 p-0">
-							<i class="header-icon lnr-layers icon-gradient bg-primary">
+							<i class="header-icon lnr-camera icon-gradient bg-primary">
 							</i>
 							Upload Foto
 						</h5>
@@ -353,14 +353,7 @@ function open_snapshot() {
 }
 // Tombol untuk menangkap
 
-// preload shutter audio clip
-var shutter = new Audio();
-shutter.autoplay = false;
-shutter.src = navigator.userAgent.match(/Firefox/) ? 'shutter.ogg' : 'shutter.mp3';
-
 function take_snapshot() {
-    // play sound effect
-    shutter.play();
 
     //  snapshot dan mendapatkan data gambar
     Webcam.snap(function(data_uri) {

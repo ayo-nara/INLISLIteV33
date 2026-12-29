@@ -39,15 +39,38 @@ class DataTablePayloadFilter implements FilterInterface
             return null;
         }
 
+        $normalized = $this->stringifyValues($decoded);
+
         unset($_POST['dt_payload'], $_REQUEST['dt_payload']);
 
-        $_POST    = array_merge($_POST, $decoded);
-        $_REQUEST = array_merge($_REQUEST, $decoded);
+        $_POST    = array_merge($_POST, $normalized);
+        $_REQUEST = array_merge($_REQUEST, $normalized);
 
         $request->setGlobal('post', $_POST);
         $request->setGlobal('request', $_REQUEST);
 
         return null;
+    }
+
+    /**
+     * CodeIgniter 4.7 Superglobals::post() requires all leaf values to be strings.
+     */
+    private function stringifyValues(array $data): array
+    {
+        $result = [];
+        foreach ($data as $key => $value) {
+            if (is_array($value)) {
+                $result[$key] = $this->stringifyValues($value);
+            } elseif (is_bool($value)) {
+                $result[$key] = $value ? 'true' : 'false';
+            } elseif ($value === null) {
+                $result[$key] = '';
+            } else {
+                $result[$key] = (string) $value;
+            }
+        }
+
+        return $result;
     }
 
     public function after(RequestInterface $request, ResponseInterface $response, $arguments = null)

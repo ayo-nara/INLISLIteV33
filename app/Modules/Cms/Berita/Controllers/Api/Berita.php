@@ -4,6 +4,7 @@ namespace Berita\Controllers\Api;
 
 use CodeIgniter\API\ResponseTrait;
 use App\Libraries\DataTable;
+use Exception;
 //use Hermawan\DataTables\DataTable;
 
 class Berita extends \Base\Controllers\BaseResourceController
@@ -47,7 +48,7 @@ class Berita extends \Base\Controllers\BaseResourceController
         $dataTable = DataTable::of($builder)
             ->addNumbering('no')
             ->edit('title', function ($row) {
-                return '<span class="ina-cell-title">' . esc($row->title) . '</span>';
+                return '<a href="' . base_url('cms/berita/edit/' . $row->id) . '" class="ina-cell-title text-primary text-decoration-none" title="Ubah berita">' . esc($row->title) . '</a>';
             })
             ->edit('category', function ($row) {
                 $html = '<span class="badge badge-primary badge-pill">' .$row->category . '</span> ';

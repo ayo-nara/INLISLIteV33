@@ -217,6 +217,10 @@ class Katalog extends \Base\Controllers\BaseResourceController
 			->edit('BIBID', function ($row) {
 				return esc($row->BIBID);
 			})
+			->edit('Title', function ($row) {
+				$rdaFlag = $row->IsRDA == 0 ? 0 : 1;
+				return '<a href="' . base_url('katalog/edit/' . $row->ID . '?rda=' . $rdaFlag) . '" class="text-primary text-decoration-none fw-semibold" title="Ubah katalog">' . esc($row->Title) . '</a>';
+			})
 			->edit('WorksheetName', function ($row) {
 				return !empty($row->WorksheetName)
 					? '<span class="badge badge-secondary">' . esc($row->WorksheetName) . '</span>'
@@ -532,7 +536,7 @@ class Katalog extends \Base\Controllers\BaseResourceController
                     $filePath = $this->uploadPath . $cleanName;
 
                     if (!empty($cleanName) && is_file($filePath)) {
-                        $file = new \CodeIgniter\Files\File($filePath);
+                        $file = new File($filePath);
 
                         // SECURITY 3: Validasi MIME Type (Pastikan yang masuk murni gambar)
                         $mime = $file->getMimeType();
@@ -1195,7 +1199,7 @@ class Katalog extends \Base\Controllers\BaseResourceController
 			->select('a.id, a.Title, a.Creator, a.Contributor, a.StartPage, a.Pages, a.Subject, a.EDISISERIAL, a.TANGGAL_TERBIT_EDISI_SERIAL, a.ISOPAC')
 			->where('a.Catalog_id', $catalog_id);
 
-		$dataTable = \App\Libraries\DataTable::of($builder)
+		$dataTable = DataTable::of($builder)
 			->addNumbering('no')
 			->edit('action', function ($row) {
 				return '

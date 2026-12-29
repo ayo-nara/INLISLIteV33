@@ -3,13 +3,12 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="modalUploadTitle">
-                    <i class="header-icon lnr-plus-circle icon-gradient bg-plum-plate" aria-hidden="true"> </i> Upload Foto
+                    <i class="fa-solid fa-cloud-arrow-up me-2 text-primary" aria-hidden="true"></i>Upload Foto
                 </h5>
-                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
             <form id="form_upload" method="post" data-action="" data-id="" enctype="multipart/form-data">
+                <?= csrf_field() ?>
                 <div class="modal-body">
                     <div id="form_upload_message"></div>
                     <div class="form-row">
@@ -47,42 +46,59 @@
 		Dropzone.autoDiscover = false;
 	}
 	$(document).ready(function() {
+		$('#modal_upload').on('hide.bs.modal', function() {
+			if (document.activeElement && this.contains(document.activeElement)) {
+				document.activeElement.blur();
+			}
+		});
+
 		$('#form_upload').submit(function(e) {
-			e.preventDefault()
-			var data_post = new FormData(this);
-			data_post.append('<?= csrf_token() ?>', '<?= csrf_hash() ?>');
+			e.preventDefault();
+			var formEl = this;
+			var csrfFieldName = '<?= csrf_token() ?>';
 
-			$('.loading').show()
+			$('.loading').show();
 
-			$.ajax({
-					url: "<?= base_url('api/anggota/upload_file') ?>",
-					type: 'POST',
-					dataType: 'json',
-					data: data_post,
-					processData: false,
-					contentType: false,
-				})
-				.done(function(res) {
-					if (res.status === 201) {
-						$('#modal_upload').modal('hide');
-						Swal.fire({
-							title: 'Berhasil',
-							text: 'Foto berhasil disimpan',
-							icon: 'success',
-							showConfirmButton: false,
-							timer: 3000
-						}).then(function() {
-							if (typeof t !== 'undefined') t.ajax.reload(null, false);
+			$.getJSON('<?= base_url('anggota/csrf_token') ?>')
+				.done(function(csrfRes) {
+					var data_post = new FormData(formEl);
+					var freshToken = (csrfRes && csrfRes.csrfHash) ? csrfRes.csrfHash : '<?= csrf_hash() ?>';
+					data_post.set(csrfFieldName, freshToken);
+
+					$.ajax({
+							url: "<?= base_url('api/anggota/upload_file') ?>",
+							type: 'POST',
+							dataType: 'json',
+							data: data_post,
+							processData: false,
+							contentType: false,
+						})
+						.done(function(res) {
+							if (res.status === 201) {
+								$('#modal_upload').modal('hide');
+								Swal.fire({
+									title: 'Berhasil',
+									text: 'Foto berhasil disimpan',
+									icon: 'success',
+									showConfirmButton: false,
+									timer: 3000
+								}).then(function() {
+									if (typeof t !== 'undefined') t.ajax.reload(null, false);
+								});
+							} else {
+								$('#form_upload_message').html(res.messages.error);
+							}
+						})
+						.fail(function() {
+							$('#form_upload_message').html('Foto gagal disimpan. Silakan coba lagi.');
+						})
+						.always(function() {
+							$('.loading').hide();
 						});
-					} else {
-						$('#form_upload_message').html(res.messages.error)
-					}
 				})
-				.fail(function(res) {
-					$('#form_upload_message').html('Foto gagal disimpan. Silakan coba lagi.');
-				})
-				.always(function() {
-					$('.loading').hide()
+				.fail(function() {
+					$('.loading').hide();
+					$('#form_upload_message').html('Token keamanan gagal diperbarui. Muat ulang halaman, lalu coba lagi.');
 				});
 
 			return false;

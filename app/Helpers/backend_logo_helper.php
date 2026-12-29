@@ -3,7 +3,10 @@
 /** Return a cached 160px logo for an 80px sidebar on high density screens. */
 function backend_logo_url(string $logo = ''): string
 {
-    $relative = $logo !== '' ? 'uploads/branch/' . $logo : 'assets/img/default-perpus.png';
+    $logoFile = $logo !== '' ? basename($logo) : '';
+    $relative = ($logoFile !== '' && is_file(FCPATH . 'uploads/branch/' . $logoFile))
+        ? 'uploads/branch/' . $logoFile
+        : 'assets/img/default-perpus.png';
     $originalUrl = base_url($relative);
     $source = realpath(FCPATH . $relative);
     $root = realpath(FCPATH);

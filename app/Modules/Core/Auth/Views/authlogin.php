@@ -117,6 +117,50 @@
         outline: 3px solid var(--login-blue);
         outline-offset: 3px;
     }
+    .login-role-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        padding: 4px;
+        margin-bottom: 18px;
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+    }
+    .login-role-tab {
+        border: 0;
+        background: transparent;
+        color: #475569;
+        font-size: 13.5px;
+        font-weight: 600;
+        padding: 9px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all .18s ease;
+    }
+    .login-role-tab.active {
+        background: #fff;
+        color: #1e4b7a;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, .1);
+    }
+    .login-role-hint {
+        margin-top: 6px;
+        font-size: 12.5px;
+        color: #64748b;
+        line-height: 1.45;
+    }
+    .login-register-link {
+        margin-top: 14px;
+        text-align: center;
+        font-size: 13px;
+        color: #475569;
+    }
+    .login-register-link a {
+        color: #2d659e;
+        font-weight: 600;
+        text-decoration: none;
+    }
+    .login-register-link a:hover { text-decoration: underline; }
     .login-copyright { margin: 24px 0 0; color: #666; font-size: 13px; text-align: center; }
     @media (max-width: 600px) {
         .login-container { padding: 20px 16px; }
@@ -134,8 +178,9 @@
     <div class="login-card">
         <form action="<?= route_to('login') ?>" method="post" id="loginForm">
             <?= csrf_field() ?>
+            <?php $authLogoFile = !empty($logo) ? basename((string) $logo) : ''; ?>
             <img class="login-logo"
-                 src="<?= esc(!empty($logo) ? base_url('uploads/branch/' . $logo) : base_url('assets/img/default-perpus.png'), 'attr') ?>"
+                 src="<?= esc(($authLogoFile !== '' && is_file(FCPATH . 'uploads/branch/' . $authLogoFile)) ? base_url('uploads/branch/' . $authLogoFile) : base_url('assets/img/default-perpus.png'), 'attr') ?>"
                  alt="Logo perpustakaan" width="108" height="88" fetchpriority="high" decoding="async">
             <h1 class="login-title">Masuk ke INLISLite</h1>
             <p class="login-description"><?= esc(get_parameter('site-description', 'Sistem Manajemen Perpustakaan')) ?></p>
@@ -144,10 +189,20 @@
                 <?= view('Myth\Auth\Views\_message_block') ?>
             </div>
 
+            <div class="login-role-tabs" role="tablist" aria-label="Pilih jenis pengguna">
+                <button type="button" class="login-role-tab active" role="tab" aria-selected="true" data-role="member">
+                    <i class="fas fa-id-card me-1" aria-hidden="true"></i> Anggota
+                </button>
+                <button type="button" class="login-role-tab" role="tab" aria-selected="false" data-role="staff">
+                    <i class="fas fa-user-shield me-1" aria-hidden="true"></i> Petugas / Admin
+                </button>
+            </div>
+
             <div class="form-group">
-                <label class="form-label" for="login">Username</label>
+                <label class="form-label" for="login" id="loginLabel">Nomor Anggota</label>
                 <input type="text" class="form-control" name="login" id="login"
-                       placeholder="Masukkan username" required autocomplete="username">
+                       placeholder="Masukkan nomor anggota" required autocomplete="username">
+                <div class="login-role-hint" id="loginHint">Gunakan Nomor Anggota yang tertera pada kartu perpustakaan Anda.</div>
             </div>
             <div class="form-group">
                 <label class="form-label" for="password">Kata sandi</label>
@@ -173,6 +228,11 @@
             </div>
             <div id="captchaStatus" class="visually-hidden" role="status" aria-live="polite"></div>
             <button type="submit" class="login-button" id="loginBtn" disabled>Masuk</button>
+            <?php if (function_exists('setting_enabled') && setting_enabled('is_keanggotaan_online')): ?>
+                <div class="login-register-link" id="memberRegisterLink">
+                    Belum menjadi anggota? <a href="<?= base_url('home/pendaftaran-online') ?>">Daftar Keanggotaan Online</a>
+                </div>
+            <?php endif; ?>
         </form>
     </div>
     <p class="login-copyright"><?= date('Y') ?> Copyright &copy; Perpustakaan Nasional RI</p>
@@ -182,6 +242,55 @@
 <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
 <?php endif; ?>
 <script>
+(function() {
+    const roleConfig = {
+        member: {
+            label: 'Nomor Anggota',
+            placeholder: 'Masukkan nomor anggota',
+            hint: 'Gunakan Nomor Anggota yang tertera pada kartu perpustakaan Anda.',
+            showRegister: true
+        },
+        staff: {
+            label: 'Username',
+            placeholder: 'Masukkan username petugas',
+            hint: 'Gunakan username akun petugas atau administrator.',
+            showRegister: false
+        }
+    };
+
+    const tabs = document.querySelectorAll('.login-role-tab');
+    const labelEl = document.getElementById('loginLabel');
+    const inputEl = document.getElementById('login');
+    const hintEl = document.getElementById('loginHint');
+    const regEl = document.getElementById('memberRegisterLink');
+
+    function setRole(role) {
+        const cfg = roleConfig[role] || roleConfig.member;
+        tabs.forEach(function(tab) {
+            const active = tab.getAttribute('data-role') === role;
+            tab.classList.toggle('active', active);
+            tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        if (labelEl) labelEl.textContent = cfg.label;
+        if (inputEl) inputEl.placeholder = cfg.placeholder;
+        if (hintEl) hintEl.textContent = cfg.hint;
+        if (regEl) regEl.style.display = cfg.showRegister ? '' : 'none';
+        try { localStorage.setItem('login_role_tab', role); } catch (e) {}
+    }
+
+    tabs.forEach(function(tab) {
+        tab.addEventListener('click', function() {
+            setRole(tab.getAttribute('data-role'));
+            if (inputEl) inputEl.focus();
+        });
+    });
+
+    try {
+        const saved = localStorage.getItem('login_role_tab');
+        if (saved && roleConfig[saved]) setRole(saved);
+    } catch (e) {}
+})();
+
 function onHcaptchaSuccess() {
     document.getElementById('loginBtn').disabled = false;
     document.getElementById('captchaStatus').textContent = 'Verifikasi keamanan berhasil.';

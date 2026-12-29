@@ -18,44 +18,66 @@ class Region extends \Base\Controllers\BaseResourceController
 
 	public function get_provinces()
 	{
+		$response = cache('region_provinces');
+		if ($response === null) {
+			$response = $this->regionModel
+				->select('id,npp,code,name')
+				->where('level', 1)
+				->findAll();
+			cache()->save('region_provinces', $response, 3600);
+		}
 
-		$builder = $this->regionModel
-			->select('id,npp,code,name')
-			->where('level', 1);
-
-
-
-		$response = $builder->findAll();
 		return $this->simpleResponse($response);
 	}
 
 	public function get_cities($code = '11')
 	{
-		$response = $this->regionModel
-			->select('id,npp,code,name')
-			->where('level', 2)
-			->like('code', $code)
-			->findAll();
+		$prefix   = rtrim((string) $code, '.') . '.';
+		$cacheKey = 'region_cities_' . md5($prefix);
+		$response = cache($cacheKey);
+		if ($response === null) {
+			$response = $this->regionModel
+				->select('id,npp,code,name')
+				->where('level', 2)
+				->like('code', $prefix, 'after')
+				->findAll();
+			cache()->save($cacheKey, $response, 3600);
+		}
+
 		return $this->simpleResponse($response);
 	}
 
 	public function get_districts($code = '11.01')
 	{
-		$response = $this->regionModel
-			->select('id,npp,code,name')
-			->where('level', 3)
-			->like('code', $code)
-			->findAll();
+		$prefix   = rtrim((string) $code, '.') . '.';
+		$cacheKey = 'region_districts_' . md5($prefix);
+		$response = cache($cacheKey);
+		if ($response === null) {
+			$response = $this->regionModel
+				->select('id,npp,code,name')
+				->where('level', 3)
+				->like('code', $prefix, 'after')
+				->findAll();
+			cache()->save($cacheKey, $response, 3600);
+		}
+
 		return $this->simpleResponse($response);
 	}
 
 	public function get_sub_districts($code = '11.01.01')
 	{
-		$response = $this->regionModel
-			->select('id,npp,code,name')
-			->where('level', 4)
-			->like('code', $code)
-			->findAll();
+		$prefix   = rtrim((string) $code, '.') . '.';
+		$cacheKey = 'region_sub_districts_' . md5($prefix);
+		$response = cache($cacheKey);
+		if ($response === null) {
+			$response = $this->regionModel
+				->select('id,npp,code,name')
+				->where('level', 4)
+				->like('code', $prefix, 'after')
+				->findAll();
+			cache()->save($cacheKey, $response, 3600);
+		}
+
 		return $this->simpleResponse($response);
 	}
 

@@ -42,8 +42,44 @@
     border-radius: var(--ina-radius, 12px) var(--ina-radius, 12px) 0 0;
 }
 
+.content-wrapper .card .card-header .card-header-title {
+    display: flex;
+    align-items: center;
+    text-transform: uppercase;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: rgba(13, 27, 62, 0.78);
+}
+
 .content-wrapper .card .card-header .header-icon {
-    display: none;
+    display: inline-block;
+    font-size: 1.35rem;
+    margin-right: 0.625rem;
+}
+
+.content-wrapper .card .card-header .btn-link {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    text-decoration: none !important;
+    color: var(--ina-text, #1f2937);
+    box-shadow: none;
+}
+
+.content-wrapper .card .card-header .btn-link:hover,
+.content-wrapper .card .card-header .btn-link:focus {
+    text-decoration: none !important;
+    color: var(--ina-primary, #2d659e);
+}
+
+.content-wrapper .card .card-header .btn-link h5 {
+    display: flex;
+    align-items: center;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: inherit;
+    text-decoration: none;
 }
 
 .content-wrapper .card .card-header .btn-actions-pane-right {

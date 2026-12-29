@@ -153,57 +153,85 @@ $request = service('request');
   $('#frm_create_NoHp').on('input', function() {
     this.value = this.value.replace(/[^0-9.]/g, ''); 
   });
+  var regionPlaceholders = ['Province', 'City', 'District', 'SubDistrict', 'Kecamatan', 'Kelurahan', 'ProvinceNow', 'CityNow', 'DistrictNow', 'SubDistrictNow', 'KecamatanNow', 'KelurahanNow'];
+  function getRegionValue(selector) {
+    var el = $(selector)[0];
+    var val = (el && el.dataset && el.dataset.value) ? el.dataset.value.trim() : '';
+    return (val !== '' && regionPlaceholders.indexOf(val) === -1) ? val : '';
+  }
+  function resetSelect(selector) {
+    $(selector).html('<option value="">-Select-</option>').val('').trigger('change.select2');
+  }
+
   $(document).ready(function() {
-    getData(`<?= base_url('api/region/province') ?>`, `#Province`, $("#Province")[0].dataset.value ?? "");
-    if ($("#Province")[0].dataset.value) {
-      if ($("#City")[0].dataset.value) {
-        getData(`<?= base_url('api/region/city') ?>/${$("#Province")[0].dataset.value}.`, `#City`, $("#City")[0].dataset.value);
-        if ($("#District")[0].dataset.value) {
-          getData(`<?= base_url('api/region/district') ?>/${$("#City")[0].dataset.value}`, `#District`, $("#District")[0].dataset.value);
-          if ($("#SubDistrict")[0].dataset.value) {
-            getData(`<?= base_url('api/region/sub_district') ?>/${$("#District")[0].dataset.value}`, `#SubDistrict`, $("#SubDistrict")[0].dataset.value);
-          }
+    var provVal = getRegionValue('#Province');
+    var cityVal = getRegionValue('#City');
+    var distVal = getRegionValue('#District');
+    var subVal  = getRegionValue('#SubDistrict');
+
+    getData(`<?= base_url('api/region/province') ?>`, `#Province`, provVal);
+    if (provVal && cityVal) {
+      getData(`<?= base_url('api/region/city') ?>/${provVal}`, `#City`, cityVal);
+      if (distVal) {
+        getData(`<?= base_url('api/region/district') ?>/${cityVal}`, `#District`, distVal);
+        if (subVal) {
+          getData(`<?= base_url('api/region/sub_district') ?>/${distVal}`, `#SubDistrict`, subVal);
         }
       }
     }
-    $('#Province').change(function(e) {
+    $('#Province').change(function() {
       var code = $(this).val();
-      getData(`<?= base_url('api/region/city') ?>/${code}.`, `#City`);
+      resetSelect('#City');
+      resetSelect('#District');
+      resetSelect('#SubDistrict');
+      if (code) getData(`<?= base_url('api/region/city') ?>/${code}`, `#City`);
     });
-    $('#City').change(function(e) {
+    $('#City').change(function() {
       var code = $(this).val();
-      getData(`<?= base_url('api/region/district') ?>/${code}`, `#District`);
+      resetSelect('#District');
+      resetSelect('#SubDistrict');
+      if (code) getData(`<?= base_url('api/region/district') ?>/${code}`, `#District`);
     });
-    $('#District').change(function(e) {
+    $('#District').change(function() {
       var code = $(this).val();
-      getData(`<?= base_url('api/region/sub_district') ?>/${code}`, `#SubDistrict`);
+      resetSelect('#SubDistrict');
+      if (code) getData(`<?= base_url('api/region/sub_district') ?>/${code}`, `#SubDistrict`);
     });
   });
 
   $(document).ready(function() {
-    getData(`<?= base_url('api/region/province') ?>`, `#ProvinceNow`, $("#ProvinceNow")[0].dataset.value ?? "");
-    if ($("#ProvinceNow")[0].dataset.value) {
-      if ($("#CityNow")[0].dataset.value) {
-        getData(`<?= base_url('api/region/city') ?>/${$("#ProvinceNow")[0].dataset.value}.`, `#CityNow`, $("#CityNow")[0].dataset.value);
-        if ($("#DistrictNow")[0].dataset.value) {
-          getData(`<?= base_url('api/region/district') ?>/${$("#CityNow")[0].dataset.value}`, `#DistrictNow`, $("#DistrictNow")[0].dataset.value);
-          if ($("#SubDistrictNow")[0].dataset.value) {
-            getData(`<?= base_url('api/region/sub_district') ?>/${$("#DistrictNow")[0].dataset.value}`, `#SubDistrictNow`, $("#SubDistrictNow")[0].dataset.value);
-          }
+    var provNowVal = getRegionValue('#ProvinceNow');
+    var cityNowVal = getRegionValue('#CityNow');
+    var distNowVal = getRegionValue('#DistrictNow');
+    var subNowVal  = getRegionValue('#SubDistrictNow');
+
+    getData(`<?= base_url('api/region/province') ?>`, `#ProvinceNow`, provNowVal);
+    if (provNowVal && cityNowVal) {
+      getData(`<?= base_url('api/region/city') ?>/${provNowVal}`, `#CityNow`, cityNowVal);
+      if (distNowVal) {
+        getData(`<?= base_url('api/region/district') ?>/${cityNowVal}`, `#DistrictNow`, distNowVal);
+        if (subNowVal) {
+          getData(`<?= base_url('api/region/sub_district') ?>/${distNowVal}`, `#SubDistrictNow`, subNowVal);
         }
       }
     }
-    $('#ProvinceNow').change(function(e) {
+    $('#ProvinceNow').change(function() {
       var code = $(this).val();
-      getData(`<?= base_url('api/region/city') ?>/${code}.`, `#CityNow`, $('#City').val());
+      resetSelect('#CityNow');
+      resetSelect('#DistrictNow');
+      resetSelect('#SubDistrictNow');
+      if (code) getData(`<?= base_url('api/region/city') ?>/${code}`, `#CityNow`);
     });
-    $('#CityNow').change(function(e) {
+    $('#CityNow').change(function() {
       var code = $(this).val();
-      getData(`<?= base_url('api/region/district') ?>/${code}`, `#DistrictNow`, $('#District').val());
+      resetSelect('#DistrictNow');
+      resetSelect('#SubDistrictNow');
+      if (code) getData(`<?= base_url('api/region/district') ?>/${code}`, `#DistrictNow`);
     });
-    $('#DistrictNow').change(function(e) {
+    $('#DistrictNow').change(function() {
       var code = $(this).val();
-      getData(`<?= base_url('api/region/sub_district') ?>/${code}`, `#SubDistrictNow`, $('#SubDistrict').val());
+      resetSelect('#SubDistrictNow');
+      if (code) getData(`<?= base_url('api/region/sub_district') ?>/${code}`, `#SubDistrictNow`);
     });
   });
 
@@ -219,7 +247,10 @@ $request = service('request');
         $('#RWNow').val($('#RW').val());
       } else {
         $('#AddressNow').val('');
-        $('#ProvinceNow, #CityNow, #DistrictNow, #SubDistrictNow').empty();
+        getData(`<?= base_url('api/region/province') ?>`, `#ProvinceNow`, '');
+        resetSelect('#CityNow');
+        resetSelect('#DistrictNow');
+        resetSelect('#SubDistrictNow');
         $('#RTNow, #RWNow').val('');
       }
     });
@@ -230,7 +261,7 @@ $request = service('request');
     var targetSelect = $(targetSelector);
     targetSelect.empty();
     targetSelect.append(sourceOptions);
-    targetSelect.val(selectedValue).trigger('change');
+    targetSelect.val(selectedValue).trigger('change.select2');
   }
 
   // Script untuk Fakultas dan Jurusan

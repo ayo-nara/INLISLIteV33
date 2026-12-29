@@ -66,6 +66,108 @@
         object-fit: cover;
     }
 
+    /* Animasi crossfade + zoom-out halus tanpa jeda untuk hero carousel */
+    #heroBannerCarousel .carousel-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    #heroBannerCarousel.carousel-fade .carousel-item {
+        position: absolute;
+        inset: 0;
+        display: block;
+        float: none;
+        margin-right: 0;
+        opacity: 0;
+        z-index: 0;
+        pointer-events: none;
+        transition: opacity 1.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+        will-change: opacity;
+    }
+
+    #heroBannerCarousel.carousel-fade .carousel-item.active {
+        opacity: 1;
+        z-index: 2;
+        pointer-events: auto;
+    }
+
+    #heroBannerCarousel.carousel-fade .carousel-item-next,
+    #heroBannerCarousel.carousel-fade .carousel-item-prev {
+        opacity: 0;
+        z-index: 3;
+    }
+
+    #heroBannerCarousel.carousel-fade .carousel-item-next.carousel-item-start,
+    #heroBannerCarousel.carousel-fade .carousel-item-prev.carousel-item-end {
+        opacity: 1;
+        z-index: 3;
+    }
+
+    #heroBannerCarousel.carousel-fade .active.carousel-item-start,
+    #heroBannerCarousel.carousel-fade .active.carousel-item-end {
+        opacity: 1;
+        z-index: 1;
+        transition: opacity 0s 1.2s;
+    }
+
+    #heroBannerCarousel .carousel-item .hero-bg {
+        transform: scale(1.06);
+        transition: transform 5.5s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform;
+    }
+
+    #heroBannerCarousel .carousel-item.active .hero-bg,
+    #heroBannerCarousel .carousel-item-next.carousel-item-start .hero-bg,
+    #heroBannerCarousel .carousel-item-prev.carousel-item-end .hero-bg,
+    #heroBannerCarousel .active.carousel-item-start .hero-bg,
+    #heroBannerCarousel .active.carousel-item-end .hero-bg {
+        transform: scale(1);
+    }
+
+    #heroBannerCarousel .carousel-indicators {
+        z-index: 5;
+        margin-bottom: 3rem;
+        gap: 6px;
+    }
+
+    #heroBannerCarousel .carousel-indicators [data-bs-target] {
+        width: 10px;
+        height: 6px;
+        border-radius: 999px;
+        border: 0;
+        transition: width 0.35s ease, opacity 0.35s ease;
+    }
+
+    #heroBannerCarousel .carousel-indicators .active {
+        width: 26px;
+    }
+
+    #heroBannerCarousel .carousel-control-prev,
+    #heroBannerCarousel .carousel-control-next {
+        z-index: 5;
+        width: 48px;
+        opacity: 0.75;
+        transition: opacity 0.25s ease;
+    }
+
+    #heroBannerCarousel:hover .carousel-control-prev,
+    #heroBannerCarousel:hover .carousel-control-next,
+    #heroBannerCarousel .carousel-control-prev:focus-visible,
+    #heroBannerCarousel .carousel-control-next:focus-visible {
+        opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #heroBannerCarousel .carousel-item,
+        #heroBannerCarousel .carousel-item .hero-bg,
+        #heroBannerCarousel .carousel-indicators [data-bs-target] {
+            transition: none !important;
+            transform: none !important;
+        }
+    }
+
     /* Overlapping Search Box */
     .search-overlap {
         margin-top: -40px;
@@ -472,7 +574,7 @@
 
 <section class="hero-section">
     <?php if (!empty($banners)): ?>
-        <div id="heroBannerCarousel" class="carousel slide h-100">
+        <div id="heroBannerCarousel" class="carousel slide carousel-fade h-100" data-bs-ride="carousel" data-bs-interval="5000">
             <div class="carousel-inner h-100">
                 <?php foreach ($banners as $i => $b): ?>
                     <div class="carousel-item h-100 <?= $i === 0 ? 'active' : '' ?>">
@@ -482,7 +584,7 @@
                             width="1600"
                             height="465"
                             decoding="async"
-                            <?= $i === 0 ? 'fetchpriority="high"' : 'loading="lazy"' ?>>
+                            <?= $i === 0 ? 'fetchpriority="high"' : '' ?>>
                     </div>
                 <?php endforeach; ?>
             </div>

@@ -4,6 +4,7 @@ namespace Banner\Controllers\Api;
 
 use CodeIgniter\API\ResponseTrait;
 use App\Libraries\DataTable;
+use Exception;
 //use Hermawan\DataTables\DataTable;
 
 class Banner extends \Base\Controllers\BaseResourceController
@@ -41,7 +42,7 @@ class Banner extends \Base\Controllers\BaseResourceController
 				return '<div class="ina-cell-entity">'
 					. '<a href="' . esc($image, 'attr') . '" class="image-link ina-thumb" aria-label="Lihat cover ' . esc($row->title, 'attr') . '">'
 					. '<img src="' . esc($image, 'attr') . '" onerror="this.onerror=null;this.src=\'' . $default . '\';" alt="" width="72" height="48" loading="lazy">'
-					. '</a><span class="ina-cell-title">' . esc($row->title) . '</span></div>';
+					. '</a><a href="' . base_url('cms/banner/edit/' . $row->id) . '" class="ina-cell-title text-primary text-decoration-none" title="Ubah banner">' . esc($row->title) . '</a></div>';
 			})
 			->edit('category', function ($row) {
 				return '<span class="ina-badge ina-badge-info">' . esc($row->category) . '</span>';

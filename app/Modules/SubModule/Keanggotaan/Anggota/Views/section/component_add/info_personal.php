@@ -5,7 +5,7 @@
                 <div class="card-header-tab card-header">
                     <button type="button" data-toggle="collapse" data-target="#collapse_madatory0" aria-expanded="true" aria-controls="collapse_madatory" class="text-left m-0 p-0 btn btn-link">
                         <h5 class="m-0 p-0">
-                            <i class="header-icon lnr-layers icon-gradient bg-primary">
+                            <i class="header-icon lnr-user icon-gradient bg-primary">
                             </i>
                             Info Personal
                         </h5>

@@ -327,6 +327,11 @@ class JadwalModel extends Model
 
             $action = '<div class="ina-actions">' . $btnDetail . $btnEdit . $btnBatal . $btnDok . $btnDup . '</div>';
 
+            $lokasiLabel = esc($r['nama_lokasi'] ?? '-');
+            $lokasiLink = $entity->bisaEdit()
+                ? '<a href="javascript:void(0);" class="btn-edit text-primary text-decoration-none fw-semibold" data-id="' . $r['id'] . '" title="Ubah jadwal">' . $lokasiLabel . '</a>'
+                : '<a href="javascript:void(0);" class="btn-detail text-primary text-decoration-none fw-semibold" data-id="' . $r['id'] . '" title="Lihat detail jadwal">' . $lokasiLabel . '</a>';
+
             $rows[] = [
                 'id' => $r['id'],
                 'unit_id' => $r['unit_id'],
@@ -339,7 +344,7 @@ class JadwalModel extends Model
                 'tanggal' => date('d-m-Y', strtotime($r['tanggal'])),
                 'jam' => date('H:i', strtotime($r['jam_mulai'])) . ' - ' . date('H:i', strtotime($r['jam_selesai'])),
                 'unit' => esc($r['nama_unit'] ?? '-') . ' (' . esc($r['nomor_kendaraan'] ?? '-') . ')',
-                'nama_lokasi' => esc($r['nama_lokasi'] ?? '-'),
+                'nama_lokasi' => $lokasiLink,
                 'daftar_petugas' => esc($r['daftar_petugas'] ?? '-'),
                 'status_tampil' => $entity->getBadgeStatusHtml(),
                 'total_dokumentasi' => '<span class="ina-badge ina-badge-info">' . esc($r['total_dokumentasi']) . ' foto</span>',

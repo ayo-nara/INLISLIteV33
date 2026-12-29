@@ -387,7 +387,8 @@ $pageDescription = isset($meta_description)
     <nav class="navbar navbar-expand-xxl fixed-top navbar-custom" aria-label="Navigasi utama">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2" href="<?= base_url('home') ?>" title="<?= esc($nama_perpustakaan, 'attr') ?>">
-                <img src="<?= esc(!empty($logo) ? base_url('uploads/branch/' . $logo) : base_url('assets/img/default-perpus.png'), 'attr') ?>"
+                <?php $navbarLogoFile = !empty($logo) ? basename((string) $logo) : ''; ?>
+                <img src="<?= esc(($navbarLogoFile !== '' && is_file(FCPATH . 'uploads/branch/' . $navbarLogoFile)) ? base_url('uploads/branch/' . $navbarLogoFile) : base_url('assets/img/default-perpus.png'), 'attr') ?>"
                      alt="Logo <?= esc($nama_perpustakaan, 'attr') ?>" class="bg-white p-1" width="52" height="52" fetchpriority="high">
                 <span class="brand-text">
                     <span class="brand-name"><?= esc($nama_perpustakaan) ?></span>
@@ -407,10 +408,6 @@ $pageDescription = isset($meta_description)
                     <li class="nav-item">
                         <a class="nav-link<?= in_array($currentNavPath, ['opac', 'opac/index'], true) ? ' active' : '' ?>"
                            href="<?= base_url('opac') ?>"<?= in_array($currentNavPath, ['opac', 'opac/index'], true) ? ' aria-current="page"' : '' ?>>OPAC</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link<?= str_starts_with($currentNavPath, 'profil') ? ' active' : '' ?>"
-                           href="<?= base_url('profil') ?>"<?= str_starts_with($currentNavPath, 'profil') ? ' aria-current="page"' : '' ?>>Profil</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link<?= str_starts_with($currentNavPath, 'opac/browse') ? ' active' : '' ?>"
@@ -435,6 +432,17 @@ $pageDescription = isset($meta_description)
                             <li><a class="dropdown-item<?= $currentNavPath === 'opac/statistics_anggota' ? ' active' : '' ?>" href="<?= base_url('opac/statistics_anggota') ?>"<?= $currentNavPath === 'opac/statistics_anggota' ? ' aria-current="page"' : '' ?>>Statistik Anggota</a></li>
                             <li><a class="dropdown-item<?= $currentNavPath === 'opac/statistics_kunjungan' ? ' active' : '' ?>" href="<?= base_url('opac/statistics_kunjungan') ?>"<?= $currentNavPath === 'opac/statistics_kunjungan' ? ' aria-current="page"' : '' ?>>Statistik Kunjungan</a></li>
                             <li><a class="dropdown-item<?= $currentNavPath === 'opac/statistics_sirkulasi' ? ' active' : '' ?>" href="<?= base_url('opac/statistics_sirkulasi') ?>"<?= $currentNavPath === 'opac/statistics_sirkulasi' ? ' aria-current="page"' : '' ?>>Statistik Sirkulasi</a></li>
+                        </ul>
+                    </li>
+                    <?php $isInformasiActive = str_starts_with($currentNavPath, 'profil') || str_starts_with($currentNavPath, 'struktur-organisasi') || str_starts_with($currentNavPath, 'faq') || str_starts_with($currentNavPath, 'kontak'); ?>
+                    <li class="nav-item dropdown">
+                        <button class="nav-link dropdown-toggle<?= $isInformasiActive ? ' active' : '' ?>" type="button"
+                                id="navbarDropdownInformasi" data-bs-toggle="dropdown" aria-expanded="false">Informasi</button>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdownInformasi">
+                            <li><a class="dropdown-item<?= str_starts_with($currentNavPath, 'profil') ? ' active' : '' ?>" href="<?= base_url('profil') ?>"<?= str_starts_with($currentNavPath, 'profil') ? ' aria-current="page"' : '' ?>>Profil</a></li>
+                            <li><a class="dropdown-item<?= str_starts_with($currentNavPath, 'struktur-organisasi') ? ' active' : '' ?>" href="<?= base_url('struktur-organisasi') ?>"<?= str_starts_with($currentNavPath, 'struktur-organisasi') ? ' aria-current="page"' : '' ?>>Struktur Organisasi</a></li>
+                            <li><a class="dropdown-item<?= str_starts_with($currentNavPath, 'faq') ? ' active' : '' ?>" href="<?= base_url('faq') ?>"<?= str_starts_with($currentNavPath, 'faq') ? ' aria-current="page"' : '' ?>>FAQ</a></li>
+                            <li><a class="dropdown-item<?= str_starts_with($currentNavPath, 'kontak') ? ' active' : '' ?>" href="<?= base_url('kontak') ?>"<?= str_starts_with($currentNavPath, 'kontak') ? ' aria-current="page"' : '' ?>>Kontak Kami</a></li>
                         </ul>
                     </li>
                 </ul>
@@ -578,6 +586,66 @@ $pageDescription = isset($meta_description)
     <?php endif; ?>
 
     <?= $this->renderSection('script') ?>
+
+    <?php
+    $waFloatingDigits = '';
+    $kontakJsonPath = WRITEPATH . 'informasi' . DIRECTORY_SEPARATOR . 'kontak.json';
+    if (is_file($kontakJsonPath)) {
+        $kontakData = json_decode((string) file_get_contents($kontakJsonPath), true);
+        if (is_array($kontakData) && !empty($kontakData['whatsapp'])) {
+            $waFloatingDigits = preg_replace('/\D+/', '', (string) $kontakData['whatsapp']);
+        }
+    }
+    ?>
+    <?php if ($waFloatingDigits !== ''): ?>
+        <style>
+            .wa-floating-btn {
+                position: fixed;
+                right: 22px;
+                bottom: 22px;
+                z-index: 1040;
+                width: 56px;
+                height: 56px;
+                border-radius: 50%;
+                background: #25d366;
+                color: #fff;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 28px;
+                text-decoration: none;
+                box-shadow: 0 6px 18px rgba(37, 211, 102, .4);
+                transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+            }
+            .wa-floating-btn:hover,
+            .wa-floating-btn:focus-visible {
+                background: #1ebe5d;
+                color: #fff;
+                transform: translateY(-3px) scale(1.04);
+                box-shadow: 0 10px 24px rgba(37, 211, 102, .5);
+            }
+            @media (max-width: 576px) {
+                .wa-floating-btn {
+                    right: 16px;
+                    bottom: 16px;
+                    width: 50px;
+                    height: 50px;
+                    font-size: 25px;
+                }
+            }
+        </style>
+        <a href="https://wa.me/<?= esc($waFloatingDigits, 'attr') ?>?text=<?= rawurlencode('Halo, saya ingin bertanya mengenai layanan perpustakaan.') ?>"
+           class="wa-floating-btn"
+           target="_blank"
+           rel="noopener"
+           title="Hubungi Layanan WhatsApp"
+           aria-label="Hubungi Layanan WhatsApp">
+            <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true">
+                <path d="M19.11 17.21c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.15-.42-2.19-1.35-.81-.72-1.36-1.61-1.52-1.88-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.01-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.27s.98 2.63 1.11 2.81c.14.18 1.92 2.93 4.65 4.11.65.28 1.16.45 1.55.57.65.21 1.25.18 1.72.11.52-.08 1.6-.65 1.83-1.29.23-.63.23-1.18.16-1.29-.07-.11-.25-.18-.52-.32z"/>
+                <path d="M16.02 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.1 29.05l6.81-1.79a12.74 12.74 0 0 0 6.11 1.55h.01c7.06 0 12.8-5.74 12.8-12.8 0-3.42-1.33-6.64-3.75-9.05a12.73 12.73 0 0 0-9.06-3.76zm0 23.45h-.01a10.6 10.6 0 0 1-5.41-1.48l-.39-.23-4.04 1.06 1.08-3.94-.25-.4a10.6 10.6 0 0 1-1.63-5.66c0-5.86 4.77-10.63 10.64-10.63 2.84 0 5.51 1.11 7.52 3.12a10.56 10.56 0 0 1 3.11 7.52c0 5.87-4.77 10.64-10.62 10.64z"/>
+            </svg>
+        </a>
+    <?php endif; ?>
 </body>
 
 </html>

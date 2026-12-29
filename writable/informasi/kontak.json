@@ -1,0 +1,25 @@
+{
+    "judul": "Kontak Kami",
+    "subjudul": "Informasi alamat, jam operasional, dan saluran komunikasi resmi perpustakaan",
+    "whatsapp": "+6282124065500",
+    "catatan_layanan": "Untuk pertanyaan seputar keanggotaan, peminjaman koleksi, atau usulan buku baru, silakan hubungi kami melalui saluran resmi di bawah ini pada jam operasional.",
+    "maps_embed_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3964.9962737915116!2d106.81970857470428!3d-6.394480662542301!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69ebe390a35d75%3A0x1c8a8ffaa32fbb8b!2sPerpustakaan%20Umum%20Kota%20Depok!5e0!3m2!1sid!2sid!4v1797944187637!5m2!1sid!2sid",
+    "maps_link": "https://maps.app.goo.gl/WjPcJ4aiXEiEs26q6",
+    "sosial_media": [
+        {
+            "nama": "Instagram",
+            "ikon": "fa-brands fa-instagram",
+            "url": "https://www.instagram.com/perpustakaanumumkotadepok/"
+        },
+        {
+            "nama": "Facebook",
+            "ikon": "fa-brands fa-facebook",
+            "url": "https://www.facebook.com/kap.depok.go.id"
+        },
+        {
+            "nama": "YouTube",
+            "ikon": "fa-brands fa-youtube",
+            "url": "https://www.youtube.com/@perpustakaandepok"
+        }
+    ]
+}

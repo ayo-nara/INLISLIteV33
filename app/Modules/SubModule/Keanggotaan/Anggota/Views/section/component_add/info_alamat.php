@@ -5,7 +5,7 @@
                 <div class="card-header-tab card-header">
                   <button data-target="#collapse_alamat" data-toggle="collapse" aria-expanded="true" aria-controls="collapse_madatory" class="text-left m-0 p-0 btn btn-link">
                         <h5 class="m-0 p-0">
-                            <i class="header-icon lnr-layers icon-gradient bg-primary"> </i>
+                            <i class="header-icon lnr-map-marker icon-gradient bg-primary"> </i>
                             Info Alamat
                         </h5>
                     </button>

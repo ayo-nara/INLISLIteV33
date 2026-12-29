@@ -7,7 +7,7 @@
                             aria-expanded="true" aria-controls="collapse_madatory"
                             class="text-left m-0 p-0 btn btn-link">
                             <h5 class="m-0 p-0">
-                                <i class="header-icon lnr-layers icon-gradient bg-primary"></i> Info Tambahan
+                                <i class="header-icon lnr-list icon-gradient bg-primary"></i> Info Tambahan
                             </h5>
                         </button>
                     </div>

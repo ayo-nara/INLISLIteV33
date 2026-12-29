@@ -9,8 +9,9 @@
     <div class="login-card">
         <form action="<?= base_url('login/forgot') ?>" method="post" id="forgotForm">
             <?= csrf_field() ?>
+            <?php $forgotLogoFile = !empty($logo) ? basename((string) $logo) : ''; ?>
             <img class="login-logo"
-                 src="<?= esc(!empty($logo) ? base_url('uploads/branch/' . $logo) : base_url('assets/img/default-perpus.png'), 'attr') ?>"
+                 src="<?= esc(($forgotLogoFile !== '' && is_file(FCPATH . 'uploads/branch/' . $forgotLogoFile)) ? base_url('uploads/branch/' . $forgotLogoFile) : base_url('assets/img/default-perpus.png'), 'attr') ?>"
                  alt="Logo perpustakaan" width="108" height="88" decoding="async">
             <h1 class="login-title">Lupa kata sandi</h1>
             <p class="login-description">Masukkan username atau email akun Anda. Kami akan mengirim link untuk mengatur ulang kata sandi ke email yang terdaftar.</p>

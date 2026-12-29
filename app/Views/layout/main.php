@@ -131,7 +131,6 @@ $page_title = ucfirst($segment2 ?: $segment1);
 
         .app-container {
             position: relative;
-            z-index: 1;
             min-height: 100vh;
             padding-left: var(--ina-sidebar-width);
             transition: padding-left .2s ease;
